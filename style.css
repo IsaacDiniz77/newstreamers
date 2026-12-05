@@ -559,3 +559,101 @@ h2 {
     .botao { text-align: center; }
     .formulario { padding: 18px; }
 }
+
+.opcao-clicavel { cursor: pointer; transition: background-color 0.2s; }
+.opcao-clicavel:hover, .opcao-clicavel:focus-visible { background-color: rgba(167, 139, 250, 0.08); outline: none; }
+.opcao-clicavel.ativa .doar-icone { background-color: var(--roxo); color: var(--fundo); font-weight: bold; }
+.opcao-clicavel .doar-icone { font-size: 13px; font-weight: bold; }
+
+.doacao-painel {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    padding: 28px;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 40px;
+}
+.doacao-painel[hidden], .painel-pagamento[hidden], #boleto-resultado[hidden], .aviso-doacao[hidden] { display: none; }
+.doacao-titulo { grid-column: 1 / -1; font-size: 20px; }
+.doacao-titulo small { color: var(--suave); font-size: 12px; font-weight: normal; }
+.doacao-painel label { display: block; margin: 12px 0 7px; font-size: 12px; }
+.doacao-painel input, .doacao-painel textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--fundo);
+    color: var(--texto);
+    border: 1px solid #2b3042;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+.doacao-painel input:focus, .doacao-painel textarea:focus { outline: 1px solid var(--roxo); }
+.valores-rapidos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.valor-rapido, .aba-pagamento {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.valor-rapido:hover, .aba-pagamento:hover { border-color: var(--roxo); }
+.conversao { display: flex; gap: 30px; align-items: flex-end; }
+.conversao div { display: flex; flex-direction: column; }
+.conversao span, .cotacao-info { color: var(--suave); font-size: 11px; }
+.conversao strong { font-size: 22px; color: var(--azul); }
+.impacto-texto { font-size: 13px; margin-top: 10px; }
+.impacto-trilho { height: 6px; background: var(--fundo); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.impacto-barra { height: 100%; width: 0; background: linear-gradient(90deg, var(--roxo), var(--azul)); transition: width 0.3s; }
+.abas-pagamento { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 15px; }
+.aba-pagamento.ativa { background: var(--roxo); color: var(--fundo); border-color: var(--roxo); font-weight: bold; }
+.painel-pagamento { grid-column: 1 / -1; }
+.pix-qr { background: #fff; padding: 10px; width: fit-content; border-radius: 8px; min-height: 20px; color: #111; font-size: 12px; }
+.painel-pagamento .botao { margin-top: 14px; }
+.linha-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.nota-cartao { display: block; margin-top: 10px; color: var(--suave); font-size: 10px; }
+.campo-ok { border-color: #4ade80 !important; }
+.campo-erro { border-color: #ff879e !important; }
+.aviso-doacao { grid-column: 1 / -1; padding: 12px; border-radius: 8px; font-size: 13px; }
+.aviso-ok { background: rgba(74, 222, 128, 0.12); color: #4ade80; }
+.aviso-erro { background: rgba(255, 135, 158, 0.12); color: #ff879e; }
+
+@media (max-width: 760px) {
+    .doacao-painel { grid-template-columns: 1fr; padding: 18px; }
+}
+
+.doacao-painel .botao-secundario { background: transparent; color: var(--texto); }
+.doacao-painel button:disabled { opacity: 0.6; cursor: wait; }
+
+.formulario .aviso-doacao { margin-top: 14px; }
+.formulario .campo-ok { border-color: #4ade80; }
+.formulario .campo-erro { border-color: #ff879e; }
+
+.painel-voluntario select {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--fundo);
+    color: var(--texto);
+    border: 1px solid #2b3042;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+.painel-voluntario .botao { margin-top: 18px; }
+.msg-campo { display: block; min-height: 14px; margin-top: 5px; font-size: 11px; color: var(--suave); }
+.msg-campo.erro { color: #ff879e; }
+.msg-campo.ok { color: #4ade80; }
+#mapa-ong {
+    height: 380px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    background: #0d1019;
+}
+.painel-voluntario .linha-dupla > div { min-width: 0; }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NEWSTREAMERS — oportunidades, formação e apoio para novos criadores de conteúdo digital.">
   <title>NEWSTREAMERS | Sua ideia merece espaço</title>
-  <link rel="icon" type="" href="/imagens/icon.png">
+  <link rel="icon" type="image/png" href="imagens/icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -133,8 +133,9 @@
       <div class="container doar-caixa">
         <div><p class="sobretitulo">APOIE NOVAS HISTÓRIAS</p><h2>Uma pequena ajuda pode<br><span>abrir grandes caminhos.</span></h2><p>Você pode contribuir com equipamentos usados em bom estado, materiais de estudo, tempo como voluntário ou apoio financeiro em uma iniciativa real.</p></div>
         <div class="doar-opcoes">
+          <article class="opcao-clicavel" id="opcao-dinheiro" role="button" tabindex="0" aria-expanded="false" aria-controls="doacao-painel"><span class="doar-icone">R$</span><div><h3>Doe dinheiro</h3><p>Clique aqui, escolha uma quantia e doe por Pix (QR Code), boleto ou cartão.</p></div></article>
           <article><span class="doar-icone">↗</span><div><h3>Doe equipamentos</h3><p>Microfones, webcams, iluminação e acessórios em boas condições.</p></div></article>
-          <article><span class="doar-icone">＋</span><div><h3>Seja voluntário</h3><p>Compartilhe conhecimento em edição, design, áudio ou comunicação.</p></div></article>
+          <article class="opcao-clicavel" id="opcao-voluntario" role="button" tabindex="0" aria-expanded="false" aria-controls="painel-voluntario"><span class="doar-icone">＋</span><div><h3>Seja voluntário</h3><p>Clique aqui para se cadastrar: compartilhe conhecimento em edição, design, áudio ou comunicação.</p></div></article>
           <article><span class="doar-icone">♡</span><div><h3>Divulgue a iniciativa</h3><p>Ajude a ideia a alcançar pessoas que desejam começar.</p></div></article>
         </div>
       </div>
@@ -143,14 +144,126 @@
     <section id="contato" class="secao contato">
       <div class="container contato-grid">
         <div><p class="sobretitulo">VAMOS CONVERSAR?</p><h2>A próxima ideia<br>pode ser <span>sua.</span></h2><p>Quer conhecer as oficinas fictícias ou colaborar com o projeto acadêmico? Envie uma mensagem demonstrativa pelo formulário.</p><div class="contato-detalhe"><span>✉</span> contato newstreamers@gmail.com</div><div class="contato-detalhe"><span>⌖</span> Comunidade digital — Brasil</div></div>
-        <form class="formulario" action="#" method="get">
+        <form class="formulario" id="form-contato" method="post" novalidate>
           <label for="nome">Seu nome</label><input id="nome" name="nome" type="text" placeholder="Como podemos te chamar?" required>
           <label for="email">Seu e-mail</label><input id="email" name="email" type="email" placeholder="voce@exemplo.com" required>
-          <label for="assunto">Tenho interesse em</label><select id="assunto" name="assunto"><option>Participar de uma oficina</option><option>Ser voluntário</option><option>Doar equipamentos</option><option>Conhecer o projeto</option></select>
+          <label for="assunto">Tenho interesse em</label><select id="assunto" name="assunto"><option>Participar de uma oficina</option><option>Ser voluntário</option><option>Doar equipamentos</option><option value="doar-dinheiro">Doar dinheiro</option><option>Conhecer o projeto</option></select>
           <label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte um pouco sobre sua ideia..."></textarea>
           <button class="botao botao-principal" type="submit">Enviar mensagem <span>↗</span></button>
+          <p class="aviso-doacao" id="aviso-contato" role="status" hidden></p>
           <small>Qualquer doação ajuda a transformar ideias em realidade.</small>
         </form>
+        <div class="doacao-painel" id="doacao-painel" hidden>
+          <h3 class="doacao-titulo">Doe uma quantia <small>(modo demonstração)</small></h3>
+          <div>
+            <label for="valor-doacao">Valor em reais (R$)</label>
+            <input id="valor-doacao" type="number" min="1" step="1" value="50" inputmode="decimal">
+            <div class="valores-rapidos">
+              <button type="button" class="valor-rapido" data-valor="25">R$ 25</button>
+              <button type="button" class="valor-rapido" data-valor="50">R$ 50</button>
+              <button type="button" class="valor-rapido" data-valor="100">R$ 100</button>
+              <button type="button" class="valor-rapido" data-valor="300">R$ 300</button>
+            </div>
+          </div>
+          <div>
+            <div class="conversao">
+              <div><span>Em dólar</span><strong id="conv-usd">—</strong></div>
+              <div><span>Em euro</span><strong id="conv-eur">—</strong></div>
+            </div>
+            <p class="cotacao-info" id="cotacao-info">Buscando cotação…</p>
+            <p class="impacto-texto" id="impacto-texto"></p>
+            <div class="impacto-trilho"><div class="impacto-barra" id="impacto-barra"></div></div>
+          </div>
+
+          <div class="abas-pagamento" role="tablist" aria-label="Forma de pagamento">
+            <button type="button" class="aba-pagamento ativa" data-metodo="pix" role="tab" aria-selected="true">Pix</button>
+            <button type="button" class="aba-pagamento" data-metodo="boleto" role="tab" aria-selected="false">Boleto</button>
+            <button type="button" class="aba-pagamento" data-metodo="cartao" role="tab" aria-selected="false">Cartão</button>
+          </div>
+
+          <div id="painel-pix" class="painel-pagamento">
+            <div class="pix-qr" id="pix-qr" aria-label="QR Code Pix"></div>
+            <label for="pix-codigo">Pix copia e cola</label>
+            <textarea id="pix-codigo" rows="3" readonly></textarea>
+            <button type="button" class="botao botao-secundario" id="btn-copiar-pix">Copiar código</button>
+          </div>
+
+          <div id="painel-boleto" class="painel-pagamento" hidden>
+            <button type="button" class="botao botao-principal" id="btn-gerar-boleto">Gerar boleto</button>
+            <div id="boleto-resultado" hidden>
+              <label for="boleto-linha">Linha digitável</label>
+              <input id="boleto-linha" type="text" readonly>
+              <p class="cotacao-info" id="boleto-info"></p>
+              <button type="button" class="botao botao-secundario" id="btn-copiar-boleto">Copiar linha digitável</button>
+            </div>
+          </div>
+
+          <div id="painel-cartao" class="painel-pagamento" hidden>
+            <form id="form-cartao" novalidate autocomplete="off">
+              <label for="cartao-numero">Número do cartão</label>
+              <input id="cartao-numero" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000">
+              <label for="cartao-nome">Nome impresso</label>
+              <input id="cartao-nome" type="text" placeholder="Como está no cartão">
+              <div class="linha-dupla">
+                <div><label for="cartao-validade">Validade</label><input id="cartao-validade" type="text" inputmode="numeric" placeholder="MM/AA"></div>
+                <div><label for="cartao-cvv">CVV</label><input id="cartao-cvv" type="text" inputmode="numeric" placeholder="123"></div>
+              </div>
+              <button type="submit" class="botao botao-principal" id="btn-cartao">Doar com cartão</button>
+              <small class="nota-cartao">Simulação: os dados do cartão não saem do seu navegador.</small>
+            </form>
+          </div>
+          <p class="aviso-doacao" id="aviso-doacao" role="status" hidden></p>
+        </div>
+        <div class="doacao-painel painel-voluntario" id="painel-voluntario" hidden>
+          <h3 class="doacao-titulo">Seja voluntário <small>(cadastro de demonstração)</small></h3>
+          <form id="form-voluntario" novalidate autocomplete="off">
+            <label for="vol-nome">Nome completo</label>
+            <input id="vol-nome" type="text" placeholder="Nome e sobrenome">
+            <small class="msg-campo" id="msg-vol-nome"></small>
+
+            <label for="vol-email">E-mail</label>
+            <input id="vol-email" type="email" placeholder="voce@exemplo.com">
+            <small class="msg-campo" id="msg-vol-email"></small>
+
+            <label for="vol-telefone">Telefone (com DDD)</label>
+            <input id="vol-telefone" type="text" inputmode="numeric" placeholder="(00) 00000-0000">
+            <small class="msg-campo" id="msg-vol-telefone"></small>
+
+            <label for="vol-cep">CEP</label>
+            <input id="vol-cep" type="text" inputmode="numeric" placeholder="00000-000">
+            <small class="msg-campo" id="msg-vol-cep">Digite o CEP e o endereço é preenchido sozinho.</small>
+
+            <label for="vol-rua">Rua</label>
+            <input id="vol-rua" type="text" placeholder="Preenchido pelo CEP">
+            <div class="linha-dupla">
+              <div><label for="vol-numero">Número</label><input id="vol-numero" type="text" inputmode="numeric" placeholder="Ex.: 120"><small class="msg-campo" id="msg-vol-numero"></small></div>
+              <div><label for="vol-bairro">Bairro</label><input id="vol-bairro" type="text"></div>
+            </div>
+            <div class="linha-dupla">
+              <div><label for="vol-cidade">Cidade</label><input id="vol-cidade" type="text"></div>
+              <div><label for="vol-uf">UF</label><input id="vol-uf" type="text" maxlength="2"></div>
+            </div>
+
+            <label for="vol-area">Como você quer ajudar?</label>
+            <select id="vol-area">
+              <option value="">Escolha uma área</option>
+              <option>Edição de vídeo</option>
+              <option>Design</option>
+              <option>Áudio e podcast</option>
+              <option>Comunicação</option>
+              <option>Outra área</option>
+            </select>
+            <small class="msg-campo" id="msg-vol-area"></small>
+
+            <button type="submit" class="botao botao-principal" id="btn-voluntario">Quero ser voluntário</button>
+          </form>
+          <div>
+            <label>Onde estamos e onde você está</label>
+            <div id="mapa-ong" aria-label="Mapa interativo"></div>
+            <p class="cotacao-info" id="mapa-info">Carregando mapa…</p>
+          </div>
+          <p class="aviso-doacao" id="aviso-voluntario" role="status" hidden></p>
+        </div>
       </div>
     </section>
   </main>
@@ -159,5 +272,6 @@
     <div class="container rodape-topo"><a class="logo" href="#inicio"><span class="logo-simbolo">N</span> NEW<span>STREAMERS</span></a><p>Boas ideias merecem espaço para crescer.</p><a href="#inicio" class="voltar">Voltar ao topo ↑</a></div>
     <div class="container rodape-final"><span>© 2026 NEWSTREAMERS — Projeto para criadores de conteúdo</span><span>Feito para todos!</span></div>
   </footer>
+  <script src="js/script.js"></script>
 </body>
 </html>
